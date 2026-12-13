@@ -1,0 +1,56 @@
+/* Light pink theme for Starlight.
+   Change the accent colours here to restyle the whole site. */
+
+/* Dark mode */
+:root {
+	--sl-color-accent-low: #4a1d33;
+	--sl-color-accent: #e879a9;
+	--sl-color-accent-high: #fbd3e4;
+	--sl-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Light mode (soft pink) */
+:root[data-theme='light'] {
+	--sl-color-accent-low: #fde4ef;
+	--sl-color-accent: #d14d8a;
+	--sl-color-accent-high: #7a1f4b;
+	--sl-color-white: #2b1520;
+	--sl-color-gray-1: #3d2430;
+	--sl-color-gray-2: #563a47;
+	--sl-color-gray-3: #7b5d6b;
+	--sl-color-gray-4: #a8909b;
+	--sl-color-gray-5: #e7d3dc;
+	--sl-color-gray-6: #fbeef4;
+	--sl-color-gray-7: #fff6fa;
+	--sl-color-black: #fffafc;
+}
+
+/* Homepage hero: soft pink glow behind the title */
+[data-has-hero] .hero {
+	position: relative;
+}
+[data-has-hero] .page {
+	background:
+		radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--sl-color-accent) 18%, transparent), transparent 70%),
+		radial-gradient(40rem 25rem at -10% 10%, color-mix(in srgb, var(--sl-color-accent-high) 10%, transparent), transparent 70%);
+}
+.hero h1 {
+	background: linear-gradient(90deg, var(--sl-color-accent-high), var(--sl-color-accent));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/* Rounder, softer cards */
+.card {
+	border-radius: 1rem;
+	border-color: var(--sl-color-gray-5);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 24px color-mix(in srgb, var(--sl-color-accent) 18%, transparent);
+}
+.sl-link-card {
+	border-radius: 1rem;
+}
